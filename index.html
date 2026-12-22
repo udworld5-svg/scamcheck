@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ScamCheck — check a scam message before you trust it</title>
+    <meta name="description" content="Free, offline scam message checker for SMS and WhatsApp in English, Hindi and Hinglish. Runs on your phone. Nothing is sent anywhere." />
+    <meta name="theme-color" content="#0f5d5b" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">SC</span>
+          <div>
+            <h1>ScamCheck</h1>
+            <p class="tagline">Check a message before you trust it</p>
+          </div>
+        </div>
+        <p class="privacy-line" title="No account, no server, no network call">
+          Stays on this phone. Nothing is sent anywhere.
+        </p>
+      </header>
+
+      <main id="main">
+        <section id="view-check" class="view" aria-labelledby="check-title">
+          <h2 id="check-title" class="sr-only">Check a message</h2>
+
+          <div class="card input-card">
+            <label for="message-input" class="field-label">Message from SMS or WhatsApp</label>
+            <textarea
+              id="message-input"
+              rows="6"
+              maxlength="1200"
+              placeholder="Paste or type the message here. English, Hindi or Hinglish is fine."
+              spellcheck="false"
+            ></textarea>
+            <div class="row-between">
+              <span class="hint">Nothing leaves your phone.</span>
+              <span class="counter"><span id="char-count">0</span>/1200</span>
+            </div>
+
+            <div class="samples" role="group" aria-label="Try an example">
+              <span class="samples-label">Try one:</span>
+              <button type="button" class="chip" data-sample="kyc">Fake KYC</button>
+              <button type="button" class="chip" data-sample="upi">UPI collect</button>
+              <button type="button" class="chip" data-sample="safe">Real bank SMS</button>
+            </div>
+
+            <details class="details-block">
+              <summary>Add the UPI ID, phone number or amount if the message asks for money</summary>
+              <div class="details-grid">
+                <label>
+                  <span>UPI ID</span>
+                  <input id="input-upi" type="text" inputmode="email" autocomplete="off" placeholder="name@bank" />
+                </label>
+                <label>
+                  <span>Phone number</span>
+                  <input id="input-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digit number" />
+                </label>
+                <label>
+                  <span>Amount asked (Rs)</span>
+                  <input id="input-amount" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+                </label>
+              </div>
+            </details>
+
+            <button id="check-button" type="button" class="primary-button">Check this message</button>
+            <p id="input-error" class="input-error" role="alert" hidden></p>
+          </div>
+
+          <div id="result" class="result" aria-live="polite"></div>
+        </section>
+
+        <section id="view-history" class="view" hidden aria-labelledby="history-title">
+          <div class="row-between section-head">
+            <h2 id="history-title">History</h2>
+            <button id="clear-history" type="button" class="text-button">Clear history</button>
+          </div>
+          <p class="hint">Saved only in this browser on this device. No one else can see it.</p>
+          <div id="history-list" class="history-list"></div>
+        </section>
+
+        <section id="view-how" class="view" hidden aria-labelledby="how-title">
+          <h2 id="how-title">How it works</h2>
+          <div class="card prose">
+            <h3>1. Your phone does the work</h3>
+            <p>
+              ScamCheck has no server. The model and the rules are part of the app, so the check runs
+              on your device even with no internet. No account, no tracking, no network call.
+            </p>
+
+            <h3>2. A trained text classifier</h3>
+            <p>
+              We trained a logistic regression model on short messages. It reads word features and
+              character 3–4 grams, so it also works on romanised Hinglish and Hindi where spelling
+              changes from message to message. Training happens in a Node script at build time
+              (<code>npm run train</code>). Only the learned weights are shipped, about 57 KB.
+            </p>
+
+            <h3>3. A rule layer that does not need the model</h3>
+            <p>
+              The model gives a probability. Separate checks look for the things a scam cannot avoid:
+              a request for an OTP or PIN, a UPI collect request, a link on a lookalike domain, an
+              arrest threat, a fee to release a prize. Each red flag is shown with the words that
+              triggered it, so you can judge it yourself. The two scores are combined, so a scam does
+              not depend on the model alone.
+            </p>
+
+            <h3>4. Real numbers from a held-out test set</h3>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Model evaluation on the held-out test set</caption>
+                <thead>
+                  <tr><th>Measure</th><th>Model only</th><th>Model + rules</th></tr>
+                </thead>
+                <tbody id="eval-table"></tbody>
+              </table>
+            </div>
+            <p class="small" id="eval-detail"></p>
+            <div class="confusion" id="confusion"></div>
+
+            <h3>5. What it cannot do</h3>
+            <ul class="limits" id="limits-list">
+              <li>The training messages are synthetic, written for this project. They are realistic, but real traffic has more variety, so real accuracy will be lower.</li>
+              <li>Hinglish is spelled in many ways. A new spelling can confuse the model.</li>
+              <li>A polite, short scam with no link and no urgent words can be missed. That is why the app says "Looks safe", not "Safe".</li>
+              <li>It reads text only. It cannot check whether a bank account or UPI ID is real.</li>
+              <li>It is a helper, not legal or financial advice. Always report fraud to 1930.</li>
+            </ul>
+
+            <h3>6. Privacy</h3>
+            <p>
+              Messages you check stay in this browser's local storage so you can look at them again.
+              The Clear history button deletes them. There is no analytics and no crash reporting.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <button type="button" class="tab is-active" data-view="check">
+          <span class="tab-icon" aria-hidden="true">◎</span><span>Check</span>
+        </button>
+        <button type="button" class="tab" data-view="history">
+          <span class="tab-icon" aria-hidden="true">◷</span><span>History</span>
+        </button>
+        <button type="button" class="tab" data-view="how">
+          <span class="tab-icon" aria-hidden="true">≡</span><span>How it works</span>
+        </button>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

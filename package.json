@@ -1,0 +1,22 @@
+{
+  "name": "scamcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ScamCheck - free, offline, privacy-first scam message checker for Indian phone users",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "train": "node scripts/train.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

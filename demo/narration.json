@@ -1,0 +1,84 @@
+[
+  {
+    "id": "01-title",
+    "eyebrow": "ForgeHacks December 2026 · AI + Cybersecurity",
+    "title": "ScamCheck",
+    "lines": ["A free scam-message checker for Indian phones.", "Runs on the device. Nothing is sent anywhere."],
+    "stats": ["22,848 crore rupees lost to cyber fraud in 2024", "19.2 lakh fraud complaints on the NCRP", "Built for the 1930 helpline generation"],
+    "voice": "Every day, lakhs of Indians get fake bank messages, fake KYC notices and fake arrest threats on SMS and WhatsApp. Many people cannot tell them from the real thing. ScamCheck checks the message for you, on your own phone."
+  },
+  {
+    "id": "02-problem",
+    "eyebrow": "The problem",
+    "title": "A fake bank SMS looks like a real one",
+    "lines": [
+      "Fake KYC expiry, UPI collect requests, digital arrest threats, fake courier and electricity notices.",
+      "People who are not confident in English have no easy way to check."
+    ],
+    "image": "01-home.png",
+    "voice": "The messages are written to look official. A fake KYC notice copies the bank's tone. A collect request promises money. A delivery message asks for a small fee. If you are not confident in English, it is very hard to see the trap. And every message wants you to act fast."
+  },
+  {
+    "id": "03-high-risk",
+    "eyebrow": "Checking a fake KYC message",
+    "title": "High risk · 100 out of 100",
+    "lines": ["Three red flags, in plain words.", "The model score and the rule checks agree."],
+    "image": "02-high-risk.png",
+    "voice": "Here is a fake KYC message. Paste it, press Check, and the answer comes back in well under a second. 100 out of 100: High risk. Three red flags, written in plain words."
+  },
+  {
+    "id": "04-flags",
+    "eyebrow": "Explained, with evidence",
+    "title": "Every red flag points at the text",
+    "lines": ["The lookalike link, the block threat, the 24 hour deadline.", "The user can see the reason, not just a score."],
+    "image": "06-red-flags.png",
+    "voice": "Each red flag shows the exact words that caused it. The link is not the bank's domain. The message threatens to block the account in 24 hours. You can see the reason, not just a number."
+  },
+  {
+    "id": "05-safe",
+    "eyebrow": "A real bank message",
+    "title": "Looks safe · 0 out of 100",
+    "lines": ["A real debit SMS with a real UPI ID.", "No false alarm on a normal message."],
+    "image": "03-safe.png",
+    "voice": "Now a real bank SMS. A real debit, a real UPI ID, and the line that tells you never to share an OTP. It comes back Looks safe, with a score of zero. No false alarm on a normal message."
+  },
+  {
+    "id": "06-actions",
+    "eyebrow": "What to do now",
+    "title": "Clear steps, not just a warning",
+    "lines": ["Never share an OTP, PIN or CVV.", "Report on 1930 or cybercrime.gov.in.", "One tap copies a complaint note."],
+    "image": "07-safe-actions.png",
+    "voice": "Then the app says what to do. Never share the OTP or the PIN. Do not approve an unknown UPI request. Report the fraud on 1930, or on cybercrime dot gov dot in. One tap copies a short complaint note that you can send to the helpline."
+  },
+  {
+    "id": "07-numbers",
+    "eyebrow": "How the AI works",
+    "title": "Measured on messages it never saw",
+    "lines": ["Logistic regression over word and character n-gram features.", "A separate rule layer, so a scam does not rely on the model alone."],
+    "stats": ["91.7% accuracy, model only", "100% precision, no false alarms", "93.3% accuracy with the rule layer"],
+    "voice": "The AI is a logistic regression trained from scratch on 300 synthetic messages, with word features and character n-gram features that also cover Hinglish spelling. On 60 held-out messages it reached 91.7 percent accuracy with 100 percent precision. With the rule layer, 93.3 percent. These are real numbers from the test split, and the app shows the same table."
+  },
+  {
+    "id": "08-privacy",
+    "eyebrow": "Privacy and offline",
+    "title": "Stays on this phone",
+    "lines": ["The model is 57 KB and ships inside the app.", "Installs as a PWA and works in airplane mode.", "No account, no server, no network call."],
+    "image": "01-home.png",
+    "voice": "Everything runs on the device. The whole model is 57 kilobytes. The app installs as a PWA and still works in airplane mode, because every file is cached. There is no account, no server and no network call."
+  },
+  {
+    "id": "09-history",
+    "eyebrow": "History, only on this device",
+    "title": "You can see your checks, then clear them",
+    "lines": ["The last 30 checks stay in this browser.", "Nothing is uploaded. One button deletes it all."],
+    "image": "05-history.png",
+    "voice": "Your last checks stay in this browser, so you can show them to a family member or to the police. Nothing is uploaded. When you are done, the Clear history button deletes every saved message."
+  },
+  {
+    "id": "10-close",
+    "eyebrow": "ScamCheck",
+    "title": "Free. Offline. Private.",
+    "lines": ["Built solo from scratch for ForgeHacks December 2026.", "Report fraud fast: call 1930 or visit cybercrime.gov.in"],
+    "voice": "ScamCheck. Free, offline and private. Built for the people who need it most."
+  }
+]

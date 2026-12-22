@@ -1,0 +1,90 @@
+{
+  "trainedAt": "2026-12-22",
+  "dataset": {
+    "total": 300,
+    "scam": 150,
+    "legit": 150,
+    "train": 240,
+    "test": 60,
+    "split": "80/20 stratified, seed 42",
+    "source": "synthetic messages written for this project"
+  },
+  "model": {
+    "algorithm": "binary logistic regression (word + char n-grams)",
+    "l2": 0.0005,
+    "epochs": 300,
+    "featureCount": 3214,
+    "cvAccuracy": 0.9417,
+    "cvFolds": 5,
+    "grid": [
+      {
+        "l2": 0.0005,
+        "epochs": 300,
+        "cvAccuracy": 0.9417
+      },
+      {
+        "l2": 0.002,
+        "epochs": 400,
+        "cvAccuracy": 0.9375
+      },
+      {
+        "l2": 0.01,
+        "epochs": 400,
+        "cvAccuracy": 0.9417
+      },
+      {
+        "l2": 0.05,
+        "epochs": 500,
+        "cvAccuracy": 0.9375
+      }
+    ]
+  },
+  "test": {
+    "model": {
+      "tp": 25,
+      "fp": 0,
+      "tn": 30,
+      "fn": 5,
+      "accuracy": 0.9166666666666666,
+      "precision": 1,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "specificity": 1,
+      "total": 60
+    },
+    "hybrid": {
+      "tp": 26,
+      "fp": 0,
+      "tn": 30,
+      "fn": 4,
+      "accuracy": 0.9333333333333333,
+      "precision": 1,
+      "recall": 0.8666666666666667,
+      "f1": 0.9285714285714286,
+      "specificity": 1,
+      "total": 60
+    },
+    "rulesOnly": {
+      "tp": 15,
+      "fp": 0,
+      "tn": 30,
+      "fn": 15,
+      "accuracy": 0.75,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "specificity": 1,
+      "total": 60
+    },
+    "bandCounts": {
+      "high": 26,
+      "safe": 27,
+      "suspicious": 7
+    }
+  },
+  "notes": [
+    "Accuracy is measured on the 20% test split that the model never trained on.",
+    "The same split is used for every number above, so the comparison is fair.",
+    "Messages are synthetic, so real-world accuracy will be lower and needs a pilot check."
+  ]
+}
